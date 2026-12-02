@@ -429,7 +429,7 @@ watch 触发冷却            WATCH_MIN_GAP = 60 s（距上次成功）
 | P1 | `src/application/watch_manager.py` · `src/database/store.py` | F6：退避日志区分 takeover / failure | **低** |
 | P1 | `src/application/watch_manager.py` | F7：worker 自记 `finished_at`（monotonic） | **低** |
 | P2 | `src/api/server.py` | F8：`data/api.json` 原子写 + PID 校验（纯新增） | **低** |
-| P2 | `README.md` | F9：12 处失效命令 | 无 |
+| P2 | `docs/manual.md` | F9：12 处失效命令 | 无 |
 | — | `src/portal/probe.py` | F11：`ProbeEvidence` 内部模型 + 保留 `check_online()` 兼容层 | **中**：判定路径是核心，必须配变异验证 |
 
 **明确不改**：`PROBE_URLS` · 结果词 · 退出码 · `--force` 语义 · 护栏 · 网关 · domain ·

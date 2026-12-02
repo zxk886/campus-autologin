@@ -39,10 +39,10 @@
 | MI | 生产代码 | 测试/harness | 文档 |
 |---|---|---|---|
 | MI-4 | `core\atomic.py`（抽出 `_NamedMutex`）、`database\store.py`（改 import）、`database\config.py`（锁 + `update_conf`）、`cli\main.py`、`service\servicectl.py`（3 调用点） | `db_unit.py`、`settings_unit.py` | `docs\代码库全览.md` §八 |
-| MI-1 | `cli\main.py`（新命令）、`core\settings.py`（值校验复用）、`core\constants.py`（USAGE）、`autologin.py`（门面） | `settings_unit.py`（新组） | `README.md` |
-| MI-2 | `database\config.py`（读序 + 明文读取移除）、`cli\main.py`（一次性迁移命令） | `unit_core.py`、`settings_unit.py` | `README.md`、`docs\CREDENTIAL-*` |
+| MI-1 | `cli\main.py`（新命令）、`core\settings.py`（值校验复用）、`core\constants.py`（USAGE）、`autologin.py`（门面） | `settings_unit.py`（新组） | `docs/manual.md` |
+| MI-2 | `database\config.py`（读序 + 明文读取移除）、`cli\main.py`（一次性迁移命令） | `unit_core.py`、`settings_unit.py` | `docs/manual.md`、`docs\CREDENTIAL-*` |
 | MI-3 | `database\sqlite_store.py`（config 表删键）、`service\servicectl.py`（drop 二次清理）、`database\purge.py`（`bak-*` 覆盖面） | `db_unit.py`、`unit_core.py` | `docs\ADR-v1.1.md`（D-22 落地记录） |
-| MI-5 | `core\settings.py`（doc/生效时机）、`cli\main.py`（`--settings`）、`service\servicectl.py`（误导文案）、`scripts\安装服务.bat`（注释/参数） | `settings_unit.py`（文案断言） | `README.md`、`docs\代码库全览.md` |
+| MI-5 | `core\settings.py`（doc/生效时机）、`cli\main.py`（`--settings`）、`service\servicectl.py`（误导文案）、`scripts\安装服务.bat`（注释/参数） | `settings_unit.py`（文案断言） | `docs/manual.md`、`docs\代码库全览.md` |
 
 ---
 

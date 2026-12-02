@@ -2,7 +2,7 @@
 
 > 事实基线：`14a1086`（生产冻结）+ 工作树。本文**不改任何生产代码**。
 > 方法：通读 `RELEASE-BASELINE-2026-10-05.md` · `代码库全览.md` · `v3-product-architecture.md` ·
-> `optimization-report-2026-10-03.md` · `README.md`，再**对照实际代码**（非凭记忆）。
+> `optimization-report-2026-10-03.md` · `docs/manual.md`，再**对照实际代码**（非凭记忆）。
 > 结论：**本轮不做新的生产实现**，理由见 §6。
 
 ---

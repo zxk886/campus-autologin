@@ -38,16 +38,16 @@ OCR / retry-backoff / health cadence。
 
 | # | 位置 | 过时描述（旧） | 同步为（新） | 依据 |
 |---|---|---|---|---|
-| 1 | `README.md` 数据文件表 `config.json` | 「2026-10-05 起：凭据读取以 **Windows 凭据管理器**为准」 | config DPAPI 权威（用户作用域 → 机器作用域）→ 最后回退 WinCred；明文 password 不参与认证 | MI-2 Commit B/C |
+| 1 | `docs/manual.md` 数据文件表 `config.json` | 「2026-10-05 起：凭据读取以 **Windows 凭据管理器**为准」 | config DPAPI 权威（用户作用域 → 机器作用域）→ 最后回退 WinCred；明文 password 不参与认证 | MI-2 Commit B/C |
 | 2 | `docs/代码库全览.md` 流程①第 6 步 | 「`get_credentials()`（**凭据管理器优先** → 回退 DPAPI）」 | config DPAPI 权威 → 机器作用域 → WinCred 回退 | MI-2 Commit B |
 | 3 | `docs/代码库全览.md` §5.3 `config.py` 行 | 「`save_conf` 原子写…；`get_credentials` = **凭据管理器优先**」 | 补 `update_conf(mutator)` 事务化入口 + `save_conf(conf, lock=None)`；读序改正 | MI-4B / MI-2 |
 | 4 | `docs/代码库全览.md` §5.3 `purge.py` | **重复两行**；只提「两条读路径」、未提 `.bak-*` | 合并一行；四条读路径 + `config.json.bak-*`（严格前缀 且 含凭据键，仅显式 purge） | MI-3 |
 | 5 | `docs/代码库全览.md` §5.3 | 未记 config 表镜像语义 | 新增 `sqlite_store.py`（`config` 表）镜像语义一行 | MI-3 Commit A |
 | 6 | `docs/代码库全览.md` §八 硬约束 | 只有 15 条，无锁序规则 | 追加 **第 16 条**：配置写入一律走 `update_conf()`；锁序规则 | MI-4A/4B |
-| 7 | `README.md` 命令表 | **缺** `--set-setting` / `--unset-setting` | 补一行（多条一起写 / 全有或全无 / 凭据键拒绝） | MI-1 |
-| 8 | `README.md` 清除凭据行 | 未提派生备份 | 补 `config.json.bak-*` 覆盖面与"仅显式 purge" | MI-3 Commit B |
-| 9 | `README.md` 备份一节 | 未提并发模型与镜像 | 补"事务式写入 + 读也进锁"与"DB 镜像逐键一致" | MI-4B / MI-3 |
-| 10 | `README.md` 「改账号」行 | 引用**不存在**的 `docs/CREDENTIAL-WRITE-SECURITY-REVIEW` | 去掉悬空引用，改为点名真实写入口 | 文档卫生 |
+| 7 | `docs/manual.md` 命令表 | **缺** `--set-setting` / `--unset-setting` | 补一行（多条一起写 / 全有或全无 / 凭据键拒绝） | MI-1 |
+| 8 | `docs/manual.md` 清除凭据行 | 未提派生备份 | 补 `config.json.bak-*` 覆盖面与"仅显式 purge" | MI-3 Commit B |
+| 9 | `docs/manual.md` 备份一节 | 未提并发模型与镜像 | 补"事务式写入 + 读也进锁"与"DB 镜像逐键一致" | MI-4B / MI-3 |
+| 10 | `docs/manual.md` 「改账号」行 | 引用**不存在**的 `docs/CREDENTIAL-WRITE-SECURITY-REVIEW` | 去掉悬空引用，改为点名真实写入口 | 文档卫生 |
 | 11 | `core/constants.py` 模块 docstring（= `--help`） | `--migrate-credential-authority`「不改**读取顺序**」 | 改为「不改运行时读序」并新增「凭据模型」「配置写入」两段 | MI-2 / MI-4B |
 | 12 | `cli/main.py` 迁移命令注释 | 「凭据库优先（**这就是现状读序**）」 | 澄清：那是**本命令选迁移来源**的顺序，认证读序已是 config 权威 | MI-2 |
 | 13 | `database/config.py` `get_credentials` 注释 | 「config 层（**明文** → 用户作用域 → 机器作用域）」 | 「用户作用域 → 机器作用域；legacy 明文自 Commit C 起**不读**」 | MI-2 Commit C |

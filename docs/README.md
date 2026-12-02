@@ -33,7 +33,7 @@ docs/
 | [project-status-2026-10-13.md](project-status-2026-10-13.md) | **★ 项目状态总览（2026-10-13 整理轮的单一入口）**：当前版本 · 双仓 HEAD 与未提交清单 · **V1.1 七项的 IMPLEMENTED/TESTED/COMMITTED/RELEASED 四态** · 本轮实跑门禁数字（13/14，含 `readonly_probe` 环境归因）· V1.0.2 产物哈希一致性 · 未闭合问题 · 下一步 | **想知道"项目现在什么状态、接着该做什么"，先看它** |
 | [BACKEND-CONTRACT-history-2026-10-05.md](BACKEND-CONTRACT-history-2026-10-05.md) | **`GET /api/history` 的冻结契约**（只读台账）：字段白名单、游标分页、错误模型、安全与只读证据、性能实测、mutation 验证 | 动 `/api/history` 或让界面接历史台账之前 |
 
-根目录的 [`README.md`](../README.md) 面向**使用者**（怎么装、怎么用、怎么排查）；`docs/` 面向**开发者**。
+根目录的 [`docs/manual.md`](../README.md) 面向**使用者**（怎么装、怎么用、怎么排查）；`docs/` 面向**开发者**。
 
 ## 发布记录（`docs/releases/`）
 
