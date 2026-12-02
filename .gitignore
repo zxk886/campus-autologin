@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# 校园网自动登录 —— 版本控制忽略清单
+#
+# ⚠ 所有「运行时产物」路径都**以 / 开头锚定到仓库根**。
+#   不锚定会误伤子目录：`data/` 曾把 ui/campus_net_flutter/lib/data/ 一起挡掉，
+#   `evidence/` 曾把 docs/evidence/ 挡掉 —— 两者都是源码/文档。
+# ---------------------------------------------------------------------------
+
+# 虚拟环境（可用 pip install -r requirements-release.txt 重建）
+/.venv/
+
+# 构建产物
+/build/
+/dist/
+/release/
+/archive/
+
+# Python 缓存（这些不锚定：任何子目录都该忽略）
+__pycache__/
+*.pyc
+*.pyo
+
+# ---------------------------------------------------------------------------
+# 运行时数据：含 DPAPI 加密的口令 / 机器状态 / 日志，绝不进版本库
+# ---------------------------------------------------------------------------
+/data/
+/config.json
+/config.json.bak*
+/state.json
+/api.json
+/ui_config.json
+/python_path.txt
+/autologin.log
+/autologin.log.old
+/watch.pid
+/service.log
+/service.log.old
+/service.log.old.1
+/service.log.ui-bak
+
+# SQLite 状态库：含运行状态与配置镜像
+/campus.db
+/campus.db-journal
+/campus.db-wal
+/campus.db-shm
+/campus.db.corrupt-*
+
+# 诊断 / 临时输出
+*.tmp
+/ui-error.log
+/ui-scale.log
+/tests/_scratch/
+
+# 验收产物：由 harness 运行时生成，不是源码
+/evidence/
+
+# ---------------------------------------------------------------------------
+# 界面（ui/campus_net_flutter）
+# ---------------------------------------------------------------------------
+ui/campus_net_flutter/.dart_tool/
+ui/campus_net_flutter/build/
+ui/campus_net_flutter/.flutter-plugins-dependencies
+ui/campus_net_flutter/.idea/
+ui/campus_net_flutter/*.iml
+ui/campus_net_flutter/devtools_options.yaml
+ui/campus_net_flutter/*.log
+ui/campus_net_flutter/coverage/
+ui/campus_net_flutter/windows/flutter/ephemeral/
+
+# ---------------------------------------------------------------------------
+# 本机 AI 协作工具的项目记忆（本地会话产物，不是项目源码）
+# ---------------------------------------------------------------------------
+/.workbuddy/
+/.codebuddy/

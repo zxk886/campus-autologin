@@ -1,0 +1,42 @@
+# Campus Link · 后端运行时依赖（正式发布口径 · 2026-10-06 · 完整离线 OCR 版）
+#
+# 结论先行：**认证主体（门户探测 / 登录 / 守望 / 本地 API / 凭据存取）是纯标准库**。
+# 这份清单只覆盖一项能力：「自动识别登录验证码」，且自 1.0.1 Setup 起**全部打进
+# 安装包**（内嵌 Python 3.13.13 embeddable + 下面这组包），用户机器无需联网安装。
+#
+# 依赖闭包来自**实测**（2026-10-06，Python 3.13.13，真实验证码样本 f001.jpg 识别通过）：
+#
+#   ddddocr     1.6.1   验证码识别（默认路径只加载 common_old.onnx）
+#   onnxruntime 1.30.0  推理运行时（CPU；providers = Azure + CPU，无 CUDA/TensorRT）
+#   numpy       2.5.3   ddddocr/onnxruntime 的数组依赖
+#   pillow      12.3.0  ddddocr 的图片解码依赖
+#   opencv      -       **瘦身桩**：ddddocr 的 detection/slide/preprocessing 模块在模块级
+#                       `import cv2`，但产品只用 classification，从不调用 cv2 函数
+#                       —— 发布包内置一个 8 行的 cv2 桩（见 scripts/build_installer.ps1），
+#                       不为死代码背 60+ MiB 的 OpenCV 二进制。
+#
+# ⚠ 明确**不**打包的东西（实测不需要 / 不属于运行时）：
+#   flatbuffers · protobuf · packaging  —— onnxruntime 元数据声明，但
+#                                          import+载模型+推理全链路实测不需要；
+#   sympy · ml_dtypes                    —— onnxruntime 的 optional extras；
+#   ddddocr 的 common.onnx (51.6 MB)     —— 仅 `beta=True` 路径使用；
+#   ddddocr 的 common_det.onnx (19.2 MB) —— 仅 `det=True` 路径使用（且该路径依赖真 cv2）；
+#   PyInstaller / customtkinter / 测试桩 —— 构建期或测试专用，见下方职责区分。
+#
+# 职责区分（不要再建第二套依赖管理）：
+#   * 本文件 = **运行时**依赖（打进 Setup 的那一组，锁定版本）；
+#   * PyInstaller = **构建期**工具（开发机打包服务 exe 用），见 scripts\打包服务.bat；
+#   * tests/ 的桩与 harness 是**测试专用**；
+#   * 三者都不得混在一起，也不得把开发 .venv 整体复制进发布包。
+#
+# 安装方式（普通用户不需要做任何事 —— Setup.exe 已自带；下面是给开发/维护用的）：
+#   1) scripts\安装验证码识别.bat   —— 建 .venv 并装入下面这组（开发/恢复用）
+#   2) py -3 -m pip install -r requirements-release.txt
+#
+# 版本固定策略：锁定当前实测可用的版本；升级 ddddocr 前先在测试机重跑
+# `autologin.py --live-verify`（认证主链路真实验收），通过后再更新这里的版本号，
+# 并同步 scripts/build_installer.ps1 里的 $pins（两处必须一致，构建脚本按 pin 取 wheel）。
+ddddocr==1.6.1
+onnxruntime==1.30.0
+numpy==2.5.3
+pillow==12.3.0
