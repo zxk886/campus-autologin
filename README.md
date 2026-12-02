@@ -67,7 +67,7 @@
 
 | 我想… | 怎么做 |
 |---|---|
-| 打开图形界面 | ⚠️ **暂不可用** —— 旧界面已移除、新界面重设计中。后端功能不受影响 |
+| 打开图形界面 | `ui\campus_net_flutter\`（Flutter 版）：`flutter run -d windows`，或打包成 `campus_net.exe`。它从 `data\api.json` 发现后端端口，后端没起也能开 |
 | 看它有没有在干活 | 双击 `scripts\测试.bat`；或打开 `state.json` 看 `last_ok` 是不是几分钟内的 |
 | 确认密码对不对、验一次认证 | 在校园网下：`python src\selftest.py --login` |
 | 测断线能不能自动恢复 | 看第五节「第 3 层」，要真断一次网 |
@@ -303,7 +303,7 @@ campus-autologin/
 │                 domain/  **纯业务规则层（2026-10-02 阶段 1）：results(结果词表+退出码) ·
 │                          backoff(退避曲线) · guard(校园网判定) · policy(门户回执判定)
 │                          —— 零 IO / 零 ctypes / 零网络，门禁 domain_is_pure 把关**
-├─ tools/          **离线测量工具（非门禁，不进 gate 的 11 步）**：
+├─ tools/          **离线测量工具（非门禁，不进 gate 的 12 步）**：
 │                 ocr_benchmark.py = 验证码识别 benchmark（模型 × 预处理 × 解码方式，
 │                 输出 exact / 逐位 / 耗时 / img/s / 混淆统计 / 置信度）。
 │                 门户改版后重跑一次即可量化识别能力是否退化；样本集需自行采集，
@@ -319,11 +319,11 @@ campus-autologin/
 │                 现行 = 代码库全览.md · optimization-report-2026-10-03.md ·
 │                 v3-product-architecture.md；
 │                 历史 = docs/history/（22 份，只读不改）
-├─ tests/harness/  验收脚本 11 套 + gate 网关 + sandbox_util 沙箱装配：
-│                 核心单元 129 例 · 守望 43 · 存储 72 · 服务化 67 · 健康诊断 34 ·
-│                 配置系统 52 · 状态汇总 24 · 真实链路验收 26 · API 58 ·
-│                 静态审查 28 条断言 · 只读探测 9 · 并发复现
-│                 （合计 514 例 + 28 条断言；数字取自 gate.py 实跑，会随改动变）
+├─ tests/harness/  验收脚本 12 套 + gate 网关 + sandbox_util 沙箱装配：
+│                 核心单元 140 例 · 守望 46 · 存储 144 · 服务化 72 · 健康诊断 34 ·
+│                 状态汇总 26 · 配置系统 69 · 真实链路验收 26 · API 85 · 只读探测 9 ·
+│                 静态审查 34 条断言 · 契约↔Flutter 20 条断言 · 并发复现（--full）
+│                 （合计 650 余例 + 50 余条断言；数字取自 gate.py 实跑，会随改动变）
 ├─ ui/campus_net_flutter/  **桌面界面（Flutter）**：Dart 源码 · 设计令牌 · 组件 ·
 │                 测试（`flutter test`）· Windows runner
 ├─ evidence/       验收产物（gate-results.json / static-audit.* / unit-results.* 等）——
@@ -795,11 +795,11 @@ py -3 src\autologin.py --api            :: 起本地 HTTP API（只绑 127.0.0.1
 ### 第 4 层：一条命令跑完全套（2026-10-01 起）
 
 ```bat
-:: 常规：11 套 harness（离线单测 / 守望单测 / 存储层 / 服务化 / 体检 / 静态审查 / 只读探测 /
-::       状态 / 配置 / 真实验收工具 / API），实测约 100 秒
+:: 常规：12 套 harness（离线单测 / 守望单测 / 存储层 / 服务化 / 体检 / 静态审查 / 只读探测 /
+::       状态 / 配置 / 真实验收工具 / API / 契约↔Flutter），实测约 60 秒
 .venv\Scripts\python.exe -B tests\harness\gate.py
 
-:: 全量：在 11 套之外**追加一步 `atomic_repro`**（state.json 并发写复现，只读生产文件）
+:: 全量：在 12 套之外**追加一步 `atomic_repro`**（state.json 并发写复现，只读生产文件）
 ::⚠ 2026-10-03 更正：原注释写"追加 exe 冒烟 + 自重启链路"是错的 ——
 ::   那两项（exe_smoke / relaunch_check）已随旧界面移除；`scripts\打包.bat` 也已删除。
 .venv\Scripts\python.exe -B tests\harness\gate.py --full
@@ -843,7 +843,7 @@ py -3 src\autologin.py --api            :: 起本地 HTTP API（只绑 127.0.0.1
 - **中文显示成方块/问号**（而不是乱码字符）：那是**控制台字体**问题 —— 右键标题栏 → 属性 → 字体换成「新宋体 / Consolas / 微软雅黑」。
 - 原理：中文 Windows 控制台默认代码页是 **936(GBK)**，而 UTF-8 文件/输出需要控制台处在 **65001(UTF-8)** 才能正确显示，二者必须一致。
 
-## 七、桌面界面（v1.2.0 · 苹果风）——【历史，界面已移除】
+## 七、桌面界面（v1.2.0 · 苹果风）——【历史：旧的 Python 界面，已被 Flutter 版取代】
 
 界面只是"外壳"：所有网络/认证逻辑都复用 `autologin.py`，行为与命令行完全一致。
 
@@ -1108,7 +1108,7 @@ STOP_PENDING → STOPPED；收到 STOP/SHUTDOWN 就置一个 `stop_event`）；
 ```
 
 - **后端**：`py -3 src\autologin.py --help` 看全部用法；`python tests\harness\gate.py`
-  跑全套验收（11 步，缺 Flutter 仓会如实报 FAIL 而不是跳过）。
+  跑全套验收（12 步，缺 Flutter 仓会如实报 FAIL 而不是跳过）。
 - **界面**：`cd ui\campus_net_flutter && flutter pub get && flutter run -d windows`。
   它通过 `data/api.json` 发现后端端口，后端没起也能开（会显示 Backend unavailable）。
 - **开源协议**：MIT，见 `LICENSE`。
