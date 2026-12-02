@@ -8,6 +8,9 @@
 > **本校同学**：门户地址、SSID 前缀、BRAS/AC 参数、RSA 公钥、内网段都已按学校实际
 > 配置好，clone 下来 `--set-password` 录入自己的宽带账号就能用，不用改代码。
 >
+> **不想折腾环境**：直接下载 **[免安装便携版](https://github.com/zxk886/campus-autologin/releases/latest)**
+> —— 内置 Python 运行时和验证码识别依赖，解压双击 `ui\campus_net.exe` 即可，不用装 Python。
+>
 > **其他学校**：上面这些是各校不同的，按下一节的表格改。
 
 ## 换到别的学校怎么改
